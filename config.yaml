@@ -1,0 +1,26 @@
+# v2 training configuration — the run that produces headline numbers must
+# use exactly this file (plus the seed below) so results are reproducible.
+dataset:
+  name: aptos2019            # primary dataset (see data/README.md)
+  labels_csv: data/aptos2019/train.csv   # columns: id_code, diagnosis
+  images_dir: data/aptos2019/train_images
+  image_ext: png
+  label_column: diagnosis
+  id_column: id_code
+  num_classes: 5             # ICDR grades 0-4
+split:
+  seed: 42
+  val_fraction: 0.15
+  test_fraction: 0.15        # stratified by grade; duplicates removed first
+model:
+  backbones: [efficientnetb3, resnet50]   # ensemble members
+  image_size: 384
+  pretrained: imagenet
+  freeze_epochs: 3           # phase 1: train heads only
+  finetune_epochs: 25        # phase 2: unfreeze top blocks
+  batch_size: 16
+  learning_rate: 0.0003
+  loss: sparse_categorical_crossentropy
+outputs:
+  dir: outputs
+  save_format: keras         # .keras files, never the old .model format

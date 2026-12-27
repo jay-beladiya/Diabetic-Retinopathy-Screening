@@ -1,0 +1,4 @@
+data/aptos2019/
+data/idrid/
+*.keras
+checkpoints/
